@@ -1,0 +1,75 @@
+name: silovation-d8
+
+# Everything the three app instances have in common.
+# The only thing each instance sets for itself is INSTANCE_ID.
+x-app: &app
+  build: ./app
+  image: silovation-d8-app
+  env_file: .env
+  restart: unless-stopped
+  networks: [frontend, backend]
+  depends_on:
+    redis:
+      condition: service_healthy
+  healthcheck:
+    test: ["CMD", "python", "-c", "import urllib.request as u; u.urlopen('http://localhost:8000/health', timeout=2)"]
+    interval: 5s
+    timeout: 3s
+    retries: 3
+    start_period: 10s
+    start_interval: 1s
+
+services:
+  haproxy:
+    image: haproxy:3.2-alpine
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:${LB_PORT:-8088}:8080"
+      - "127.0.0.1:${STATS_PORT:-8404}:8404"
+    volumes:
+      - ./haproxy/haproxy.cfg:/usr/local/etc/haproxy/haproxy.cfg:ro
+    networks: [frontend]
+    depends_on:
+      app1: { condition: service_healthy }
+      app2: { condition: service_healthy }
+      app3: { condition: service_healthy }
+
+  app1:
+    <<: *app
+    environment:
+      INSTANCE_ID: app1
+
+  app2:
+    <<: *app
+    environment:
+      INSTANCE_ID: app2
+
+  app3:
+    <<: *app
+    environment:
+      INSTANCE_ID: app3
+
+  redis:
+    image: redis:8-alpine
+    restart: unless-stopped
+    # appendonly saves every write to the volume, so the counter survives restarts
+    command: ["redis-server", "--appendonly", "yes", "--requirepass", "${REDIS_PASSWORD:?copy .env.example to .env first}"]
+    environment:
+      REDISCLI_AUTH: ${REDIS_PASSWORD}   # used by redis-cli in the health check
+    volumes:
+      - redis-data:/data
+    networks: [backend]
+    healthcheck:
+      test: ["CMD-SHELL", "redis-cli ping | grep -q PONG"]
+      interval: 5s
+      timeout: 3s
+      retries: 5
+      start_period: 10s
+      start_interval: 1s
+
+networks:
+  frontend:   # HAProxy <-> apps
+  backend:    # apps <-> Redis (HAProxy cannot reach Redis)
+
+volumes:
+  redis-data:
