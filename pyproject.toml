@@ -1,0 +1,11 @@
+[tool.pytest.ini_options]
+pythonpath = ["app"]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+src = ["app", "scripts"]
+
+[tool.ruff.lint]
+# Pycodestyle, pyflakes, import order, common bugs, modern syntax
+select = ["E", "F", "W", "I", "B", "UP"]
