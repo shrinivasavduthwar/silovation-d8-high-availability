@@ -6,10 +6,27 @@ Usage:  python scripts/state_test.py      (the stack must already be running)
 
 import json
 import sys
+import threading
 import time
 from datetime import UTC, datetime
 
 from failover_test import INSTANCES, ROOT, call, compose, is_up
+
+MAX_WAIT = 3  # seconds a user may wait for an answer while Redis is down
+
+
+def load(path, seconds):
+    """Keep requesting one page for some seconds."""
+    end = time.time() + seconds
+    while time.time() < end:
+        call(path)
+        time.sleep(0.05)
+
+
+def timed(path):
+    start = time.time()
+    status = call(path)[0]
+    return {"http_status": status, "seconds": round(time.time() - start, 2)}
 
 
 def main():
@@ -21,9 +38,15 @@ def main():
     print("Stopping Redis ...")
     compose("stop", "redis")
     try:
+        # 4 clients keep asking for the broken page, to see if that also hurts "/"
+        clients = [threading.Thread(target=load, args=("/visits", 10)) for _ in range(4)]
+        for client in clients:
+            client.start()
         time.sleep(8)  # long enough for HAProxy to remove instances, if it was going to
-        during = {"GET /": call("/")[0], "GET /visits": call("/visits")[0]}
+        during = {"GET /": timed("/"), "GET /visits": timed("/visits")}
         still_up = [name for name in INSTANCES if is_up(name)]
+        for client in clients:
+            client.join()
     finally:
         print("Starting Redis ...")
         compose("up", "-d", "--wait", "redis")
@@ -34,15 +57,19 @@ def main():
         == set(INSTANCES),
         "counter went up by one each time": None not in counts
         and counts == list(range(counts[0], counts[0] + 6)),
-        "home page works without Redis": during["GET /"] == 200,
-        "counter fails without Redis (known limitation)": during["GET /visits"] == 503,
+        "home page works without Redis": during["GET /"]["http_status"] == 200,
+        "counter fails without Redis (known limitation)": during["GET /visits"]["http_status"]
+        == 503,
+        f"answers arrive within {MAX_WAIT}s without Redis": all(
+            answer["seconds"] <= MAX_WAIT for answer in during.values()
+        ),
         "HAProxy kept all instances": still_up == INSTANCES,
         "counter value survived the Redis restart": after == counts[-1],
     }
     result = {
         "started_utc": started,
         "visits": visits,
-        "http_status_while_redis_down": during,
+        "while_redis_down": during,
         "instances_up_while_redis_down": still_up,
         "counter_after_redis_restart": after,
         "checks": checks,

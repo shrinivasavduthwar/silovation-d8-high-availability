@@ -8,6 +8,9 @@ x-app: &app
   env_file: .env
   restart: unless-stopped
   networks: [frontend, backend]
+  # Give up on a name lookup after 1s. Without this, each request waits about 4s
+  # when Redis is stopped, because Docker's DNS no longer knows its name.
+  dns_opt: ["timeout:1", "attempts:1"]
   depends_on:
     redis:
       condition: service_healthy

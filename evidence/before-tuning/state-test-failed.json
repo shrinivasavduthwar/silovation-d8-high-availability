@@ -1,0 +1,48 @@
+{
+  "started_utc": "2026-12-26T10:38:57+00:00",
+  "visits": [
+    {
+      "instance": "app3",
+      "visits": 10
+    },
+    {
+      "instance": "app1",
+      "visits": 11
+    },
+    {
+      "instance": "app2",
+      "visits": 12
+    },
+    {
+      "instance": "app3",
+      "visits": 13
+    },
+    {
+      "instance": "app1",
+      "visits": 14
+    },
+    {
+      "instance": "app2",
+      "visits": 15
+    }
+  ],
+  "http_status_while_redis_down": {
+    "GET /": 200,
+    "GET /visits": 0
+  },
+  "instances_up_while_redis_down": [
+    "app1",
+    "app2",
+    "app3"
+  ],
+  "counter_after_redis_restart": 15,
+  "checks": {
+    "every instance used the shared counter": true,
+    "counter went up by one each time": true,
+    "home page works without Redis": true,
+    "counter fails without Redis (known limitation)": false,
+    "HAProxy kept all instances": true,
+    "counter value survived the Redis restart": true
+  },
+  "passed": false
+}
