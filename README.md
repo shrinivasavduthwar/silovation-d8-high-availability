@@ -171,6 +171,38 @@ Checked by hand, not by the automated tests: with two instances stopped the thir
 (the slowest took 2s), Docker restarted an instance whose main process exited, and the counter survived
 `docker compose down` followed by `up`.
 
+## Demo
+
+**[Watch the demo video](evidence/demo/failover-demo.webm)** (58 seconds, no sound). It shows the site and the
+stats page while `app2` is stopped and started again. If it does not play on GitHub, download it and open it
+in a browser.
+
+**1. Two refreshes, two instances.** HAProxy shares the requests between the instances.
+
+![The site answered by app3](evidence/screenshots/1-site-first-instance.png)
+![The site answered by app2](evidence/screenshots/2-site-second-instance.png)
+
+**2. All three instances are healthy (green).**
+
+![Stats page with app1, app2 and app3 green](evidence/screenshots/3-stats-all-up.png)
+
+**3. After `docker compose stop app2`, HAProxy marks it DOWN (red).** The health check timed out (`L4TOUT`).
+
+![Stats page with app2 red](evidence/screenshots/4-stats-app2-down.png)
+
+**4. The site still answers while `app2` is down.**
+
+![The site answered by app3 while app2 is down](evidence/screenshots/5-site-while-app2-down.png)
+
+**5. After `docker compose start app2`, it is back in service (green).** The `Dwntme` column shows it was
+down for 21 seconds, most of it waiting for the demo to start it again.
+
+![Stats page with all instances green again](evidence/screenshots/6-stats-app2-recovered.png)
+
+Real terminal output from the same session: [docker compose ps](evidence/demo/docker-compose-ps.txt) and
+[one failover test](evidence/demo/failover-test-stop.txt). That test is a separate run, so its times differ a
+little from the table in [Findings](#findings).
+
 ## Session and state handling
 
 - **The instances are stateless.** Nothing about a user is kept in an instance's memory or disk, so any
@@ -252,13 +284,14 @@ app/            Flask API, its requirements and Dockerfile
 haproxy/        Load balancer configuration
 scripts/        Failover and state tests
 tests/          Unit tests
-evidence/       Results written by the test scripts
+evidence/       Results written by the test scripts, screenshots and demo video
 compose.yaml    The whole stack
 ```
 
 ## Tools used
 
 Python, Flask, gunicorn, Redis, HAProxy, Docker Compose, pytest, fakeredis, ruff and GitHub Actions.
+Playwright was used once to take the screenshots and record the video; the project does not need it.
 
 **Claude Code** (an AI coding assistant) was used to write the code, tests and documentation and to run the
 tests. The results in `evidence/` were produced by the scripts in this repository and were not edited.

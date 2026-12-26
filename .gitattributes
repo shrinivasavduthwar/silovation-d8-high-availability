@@ -1,3 +1,4 @@
 # Keep Linux line endings so files work inside containers, even from Windows
 * text=auto eol=lf
 *.png binary
+*.webm binary

@@ -1,0 +1,6 @@
+NAME                      IMAGE                COMMAND                  SERVICE   CREATED          STATUS                    PORTS
+silovation-d8-app1-1      silovation-d8-app    "gunicorn --bind 0.0…"   app1      56 seconds ago   Up 54 seconds (healthy)   8000/tcp
+silovation-d8-app2-1      silovation-d8-app    "gunicorn --bind 0.0…"   app2      56 seconds ago   Up 54 seconds (healthy)   8000/tcp
+silovation-d8-app3-1      silovation-d8-app    "gunicorn --bind 0.0…"   app3      56 seconds ago   Up 54 seconds (healthy)   8000/tcp
+silovation-d8-haproxy-1   haproxy:3.2-alpine   "docker-entrypoint.s…"   haproxy   15 minutes ago   Up 15 minutes             127.0.0.1:8404->8404/tcp, 127.0.0.1:8088->8080/tcp
+silovation-d8-redis-1     redis:8-alpine       "docker-entrypoint.s…"   redis     15 minutes ago   Up 15 minutes (healthy)   6379/tcp
