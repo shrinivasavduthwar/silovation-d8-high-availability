@@ -1,0 +1,65 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    name: Lint and unit tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+          cache: pip
+          cache-dependency-path: |
+            requirements-dev.txt
+            app/requirements.txt
+      - run: pip install -r requirements-dev.txt
+      - run: ruff check .
+      - run: ruff format --check .
+      - run: pytest -v
+
+  # Each test gets its own machine and its own stack, so they run side by side
+  # without disturbing each other's timings.
+  high-availability:
+    name: HA test (${{ matrix.name }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { name: stop, command: failover_test.py stop }
+          - { name: kill, command: failover_test.py kill }
+          - { name: unhealthy, command: failover_test.py unhealthy }
+          - { name: state, command: state_test.py }
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+      - name: Start the stack
+        run: |
+          cp .env.example .env
+          docker compose up -d --build --wait --wait-timeout 120
+      - name: Run the test
+        run: |
+          rm -rf evidence   # upload only what this run measured
+          mkdir evidence
+          python scripts/${{ matrix.command }}
+      - name: Show container logs
+        if: failure()
+        run: docker compose logs --tail 100
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: evidence-${{ matrix.name }}
+          path: evidence/
