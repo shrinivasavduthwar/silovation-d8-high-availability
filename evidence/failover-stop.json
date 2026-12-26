@@ -1,0 +1,74 @@
+{
+  "scenario": "stop",
+  "target": "app2",
+  "started_utc": "2026-12-26T10:32:49+00:00",
+  "detection_seconds": 5.37,
+  "recovery_seconds": 3.57,
+  "total_requests": 1223,
+  "failed_requests": 0,
+  "success_percent": 100.0,
+  "slowest_request_seconds": 1.03,
+  "haproxy_retries": 1,
+  "haproxy_redispatches": 28,
+  "requests_per_instance": {
+    "app1": 505,
+    "app2": 215,
+    "app3": 503
+  },
+  "requests_per_phase": {
+    "1 before the failure": {
+      "app1": 105,
+      "app2": 104,
+      "app3": 103
+    },
+    "2 failing, not yet removed": {
+      "app1": 42,
+      "app2": 7,
+      "app3": 42
+    },
+    "3 removed by HAProxy": {
+      "app1": 143,
+      "app2": 0,
+      "app3": 143
+    },
+    "4 repaired, not yet returned": {
+      "app1": 112,
+      "app2": 1,
+      "app3": 112
+    },
+    "5 after recovery": {
+      "app1": 103,
+      "app2": 103,
+      "app3": 103
+    }
+  },
+  "visit_counter": [
+    5,
+    6,
+    7
+  ],
+  "haproxy_status_changes": [
+    {
+      "seconds_from_failure": -5.0,
+      "status": "UP"
+    },
+    {
+      "seconds_from_failure": 5.37,
+      "status": "DOWN"
+    },
+    {
+      "seconds_from_failure": 13.96,
+      "status": "UP"
+    }
+  ],
+  "failures": [],
+  "checks": {
+    "all instances served traffic before": true,
+    "target got no traffic while removed": true,
+    "other instances kept serving": true,
+    "target serves traffic again": true,
+    "visit counter had no gap": true,
+    "at least 99.0% of requests succeeded": true
+  },
+  "passed": true
+}
