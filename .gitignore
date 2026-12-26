@@ -1,0 +1,18 @@
+# Company assessment document - must never be uploaded
+*.docx
+~$*
+
+# Real settings and secrets (only .env.example is committed)
+.env
+.env.*
+!.env.example
+
+# Personal study notes, kept on my laptop only
+EXPLAIN.md
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+.ruff_cache/
