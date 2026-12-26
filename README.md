@@ -173,9 +173,13 @@ Checked by hand, not by the automated tests: with two instances stopped the thir
 
 ## Demo
 
-**[Watch the demo video](evidence/demo/failover-demo.webm)** (58 seconds, no sound). It shows the site and the
-stats page while `app2` is stopped and started again. If it does not play on GitHub, download it and open it
-in a browser.
+![The site and the stats page while app2 is stopped and started again](evidence/demo/failover-demo.gif)
+
+*The site and the stats page while `app2` is stopped and started again. Sped up to 1.5x, with the blank first
+2 seconds of the recording cut.*
+
+**[Full video at normal speed](evidence/demo/failover-demo.webm)** (58 seconds, no sound). GitHub does not play
+it in the browser, so it must be downloaded first.
 
 **1. Two refreshes, two instances.** HAProxy shares the requests between the instances.
 
