@@ -1,39 +1,39 @@
 {
-  "started_utc": "2026-12-26T10:41:23+00:00",
+  "started_utc": "2026-12-26T10:44:11+00:00",
   "visits": [
     {
-      "instance": "app1",
-      "visits": 16
-    },
-    {
       "instance": "app2",
-      "visits": 17
+      "visits": 10
     },
     {
       "instance": "app3",
-      "visits": 18
+      "visits": 11
     },
     {
       "instance": "app1",
-      "visits": 19
+      "visits": 12
     },
     {
       "instance": "app2",
-      "visits": 20
+      "visits": 13
     },
     {
       "instance": "app3",
-      "visits": 21
+      "visits": 14
+    },
+    {
+      "instance": "app1",
+      "visits": 15
     }
   ],
   "while_redis_down": {
     "GET /": {
       "http_status": 200,
-      "seconds": 0.02
+      "seconds": 0.01
     },
     "GET /visits": {
       "http_status": 503,
-      "seconds": 1.03
+      "seconds": 1.01
     }
   },
   "instances_up_while_redis_down": [
@@ -41,7 +41,7 @@
     "app2",
     "app3"
   ],
-  "counter_after_redis_restart": 21,
+  "counter_after_redis_restart": 15,
   "checks": {
     "every instance used the shared counter": true,
     "counter went up by one each time": true,

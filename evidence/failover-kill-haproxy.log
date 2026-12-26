@@ -1,7 +1,7 @@
-2026-12-26T10:33:44.808697879Z Health check for server apps/app2 failed, reason: Layer4 timeout, check duration: 1001ms, status: 2/3 UP.
-2026-12-26T10:33:46.311213584Z Health check for server apps/app2 failed, reason: Layer4 timeout, check duration: 1001ms, status: 1/3 UP.
-2026-12-26T10:33:47.814713064Z Health check for server apps/app2 failed, reason: Layer4 timeout, check duration: 1001ms, status: 0/2 DOWN.
-2026-12-26T10:33:47.814722894Z Server apps/app2 is DOWN. 2 active and 0 backup servers left. 4 sessions active, 0 requeued, 0 remaining in queue.
-2026-12-26T10:33:55.823734901Z Health check for server apps/app2 succeeded, reason: Layer7 check passed, code: 200, check duration: 2ms, status: 1/2 DOWN.
-2026-12-26T10:33:56.334656841Z Health check for server apps/app2 succeeded, reason: Layer7 check passed, code: 200, check duration: 10ms, status: 3/3 UP.
-2026-12-26T10:33:56.334678801Z Server apps/app2 is UP. 3 active and 0 backup servers online. 0 sessions requeued, 0 total in queue.
+2026-12-26T10:43:53.119946927Z Health check for server apps/app2 failed, reason: Layer4 timeout, check duration: 1001ms, status: 2/3 UP.
+2026-12-26T10:43:54.625307171Z Health check for server apps/app2 failed, reason: Layer4 timeout, check duration: 1001ms, status: 1/3 UP.
+2026-12-26T10:43:56.129190569Z Health check for server apps/app2 failed, reason: Layer4 timeout, check duration: 1001ms, status: 0/2 DOWN.
+2026-12-26T10:43:56.129268526Z Server apps/app2 is DOWN. 2 active and 0 backup servers left. 4 sessions active, 0 requeued, 0 remaining in queue.
+2026-12-26T10:44:04.137070122Z Health check for server apps/app2 succeeded, reason: Layer7 check passed, code: 200, check duration: 1ms, status: 1/2 DOWN.
+2026-12-26T10:44:04.639854160Z Health check for server apps/app2 succeeded, reason: Layer7 check passed, code: 200, check duration: 1ms, status: 3/3 UP.
+2026-12-26T10:44:04.639891678Z Server apps/app2 is UP. 3 active and 0 backup servers online. 0 sessions requeued, 0 total in queue.

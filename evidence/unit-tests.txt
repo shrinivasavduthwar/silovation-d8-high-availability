@@ -1,0 +1,17 @@
+============================= test session starts =============================
+platform win32 -- Python 3.13.9, pytest-9.2.0, pluggy-1.7.0 -- D:\silovation\.venv\Scripts\python.exe
+cachedir: .pytest_cache
+rootdir: D:\silovation
+configfile: pyproject.toml
+testpaths: tests
+collecting ... collected 7 items
+
+tests/test_app.py::test_index_shows_which_instance_answered PASSED       [ 14%]
+tests/test_app.py::test_version_comes_from_shared_config PASSED          [ 28%]
+tests/test_app.py::test_health_is_ok_normally PASSED                     [ 42%]
+tests/test_app.py::test_health_fails_but_app_still_answers PASSED        [ 57%]
+tests/test_app.py::test_visits_start_at_zero_and_reading_does_not_count PASSED [ 71%]
+tests/test_app.py::test_two_instances_share_one_counter PASSED           [ 85%]
+tests/test_app.py::test_redis_down_breaks_only_the_counter PASSED        [100%]
+
+============================== 7 passed in 0.71s ==============================

@@ -1,63 +1,63 @@
 {
   "scenario": "unhealthy",
   "target": "app2",
-  "started_utc": "2026-12-26T10:33:15+00:00",
-  "detection_seconds": 3.23,
-  "recovery_seconds": 1.48,
-  "total_requests": 1209,
+  "started_utc": "2026-12-26T10:43:25+00:00",
+  "detection_seconds": 1.43,
+  "recovery_seconds": 1.47,
+  "total_requests": 1163,
   "failed_requests": 0,
   "success_percent": 100.0,
-  "slowest_request_seconds": 0.05,
+  "slowest_request_seconds": 0.04,
   "haproxy_retries": 0,
   "haproxy_redispatches": 0,
   "requests_per_instance": {
-    "app1": 468,
-    "app2": 271,
-    "app3": 470
+    "app1": 458,
+    "app2": 248,
+    "app3": 457
   },
   "requests_per_phase": {
     "1 before the failure": {
-      "app1": 103,
-      "app2": 102,
-      "app3": 103
+      "app1": 108,
+      "app2": 109,
+      "app3": 109
     },
     "2 failing, not yet removed": {
-      "app1": 66,
-      "app2": 64,
-      "app3": 66
+      "app1": 33,
+      "app2": 30,
+      "app3": 33
     },
     "3 removed by HAProxy": {
-      "app1": 151,
+      "app1": 162,
       "app2": 0,
-      "app3": 153
+      "app3": 161
     },
     "4 repaired, not yet returned": {
-      "app1": 43,
+      "app1": 47,
       "app2": 2,
-      "app3": 43
+      "app3": 48
     },
     "5 after recovery": {
-      "app1": 105,
-      "app2": 103,
-      "app3": 105
+      "app1": 108,
+      "app2": 107,
+      "app3": 106
     }
   },
   "visit_counter": [
-    8,
-    9,
-    10
+    4,
+    5,
+    6
   ],
   "haproxy_status_changes": [
     {
-      "seconds_from_failure": -5.01,
+      "seconds_from_failure": -5.0,
       "status": "UP"
     },
     {
-      "seconds_from_failure": 3.23,
+      "seconds_from_failure": 1.43,
       "status": "DOWN"
     },
     {
-      "seconds_from_failure": 9.76,
+      "seconds_from_failure": 7.92,
       "status": "UP"
     }
   ],
